@@ -1,0 +1,13 @@
+import fs from 'fs';
+const ctx=new Proxy({},{get:(t,k)=>k==='createLinearGradient'||k==='createRadialGradient'?()=>({addColorStop(){}}):()=>({}),set:()=>true});
+globalThis.document={createElement:()=>({getContext:()=>ctx,width:0,height:0,style:{}}),createElementNS:()=>({}),querySelector:()=>null};
+globalThis.self=globalThis; globalThis.window=globalThis;
+const R='/home/claude/game/src/';
+export const fetcher=async u=>{const b=fs.readFileSync(R+u);return b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength);};
+export const {World}=await import(R+'js/world.js'); export const {STAGES}=await import(R+'js/stages.js'); export const C=await import(R+'js/core.js'); export const {Character}=await import(R+'js/char.js'); export const {Arm}=await import(R+'js/arm.js'); export const {Steam}=await import(R+'js/steam.js');
+const THREE=C.THREE,G=C.G;
+const uProxy=()=>new Proxy({},{get:(t,k)=>t[k]||(t[k]={value:(k==='uRun'||k==='uManga'||k==='uGain')?0:Object.assign(new THREE.Color(),{set(){},setRGB(){}})})});
+export async function makeWorld(asp=.50){ const W=Object.create(World.prototype); const U=uProxy(); Object.assign(W,{headless:true,scene:new THREE.Scene(),cam:new THREE.PerspectiveCamera(55,asp,.02,14),lens:{asp,U,puff(a){ if(a>.6)this.p=1;},clear(){},stroke(){},fogRate:0,simulate(){}},steam:{g:new THREE.Group(),col:{value:new THREE.Color()},burst(){},update(){},amt:1},rooms:{},chars:{},tex:{},arms:{},P:{},F:fetcher,ts:1,tsT:1,time:0,ev:[],hold:null,s:0,actors:[],shakeA:0,cut:null,btnZ:new C.Spring(0,9,.4),tremT:0,mode:'idle',camS:{x:new C.Spring(0,1.4,.6),y:new C.Spring(0,1.4,.6),z:new C.Spring(0,2.2,.8),r:new C.Spring(0,1.2,.5),f:new C.Spring(0,2.2,.8)}});
+  const M=()=>{const m=new THREE.Mesh();m.material={uniforms:{uIrr:{value:new THREE.Color()}}};return m;}; W.btn=new THREE.Group(); W.bu={uLit:{value:0}}; W.bm={cap:new THREE.Mesh(),base:new THREE.Mesh(),pipe:new THREE.Mesh(new THREE.BufferGeometry())}; W.plate=M();W.sign=M(); W.leds=[0,1,2].map(()=>({uOn:{value:0}}));
+  for(const s of STAGES){ if(!W.rooms[s.room])W.rooms[s.room]={mesh:new THREE.Object3D(),u:uProxy()}; if(!W.arms[s.hand]){W.arms[s.hand]=await Arm.load(s.hand,fetcher);} for(const a of s.actors){ if(!W.chars[a.ch]){ W.chars[a.ch]=await Character.load(`a/${a.ch}.bin`,fetcher); W.chars[a.ch].setDecal=()=>{}; } W.tex[a.ch]=null; } const p=new s.Props(W); if(p.load)await p.load(fetcher); W.P[s.id]=p; } return W; }
+export const choose=(W,win)=>{ const L=W.targets.filter(t=>t.live!==false); if(win===1||win===2){ const t=W.targets[win-1]; if(t&&t.live!==false)return t; } return L[Math.floor(Math.random()*Math.min(2,L.length))]||L[0]; };

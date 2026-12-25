@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>我以為是……</title>
+<meta name="claude:search" content="《我以為是……》是一款第一人稱 3D 搞笑反應遊戲。82 歲的阿公熬夜陪孫子打電動，隔天帶著一張泡湯券出門找里長蓋章，眼鏡一路起霧，把耳環看成拉環、光頭看成滷蛋、老闆的頭巾看成西瓜、假髮看成貓、感冒的紅鼻子看成緊急按鈕。滑動手指擦掉鏡片上的霧才看得到真相，按住畫面伸手，放開就縮手，碰錯人就會登上報紙頭版。五個場景加結局，全程中文配音，黏土動畫質感，適合手機直向遊玩。">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#1b0f08">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="frame">
+  <canvas id="gl" aria-label="阿公的第一人稱視角"></canvas>
+  <div id="ui">
+    <div id="hud" hidden>
+      <div id="eye" aria-label="阿公的睏意"><svg viewBox="-9 -9 98 98" aria-hidden="true"><defs><clipPath id="ec"><circle cx="40" cy="40" r="36"/></clipPath><radialGradient id="eg" cx=".42" cy=".36" r=".75"><stop offset="0" stop-color="#fffdf6"/><stop offset=".7" stop-color="#eedfca"/><stop offset="1" stop-color="#cf9f86"/></radialGradient></defs><g clip-path="url(#ec)"><rect width="80" height="80" fill="url(#eg)"/><circle cx="40" cy="42" r="15.500" fill="#6d4a2a"/><circle cx="40" cy="42" r="15.500" fill="none" stroke="#3a2413" stroke-width="2.500"/><circle cx="40" cy="42" r="7.200" fill="#150c07"/><circle cx="35" cy="36" r="3.600" fill="#fffef8"/><path id="lidD" fill="#d99a78"/><path id="lidU" fill="#e2a583"/><path id="fold" fill="none" stroke="#b06f50" stroke-width="2.200" stroke-linecap="round"/><path id="lash" fill="none" stroke="#3a1d10" stroke-width="3" stroke-linecap="round"/></g><circle cx="40" cy="40" r="38" fill="none" stroke="#4a2412" stroke-width="8"/><circle cx="40" cy="40" r="38" fill="none" stroke="#8a4c22" stroke-width="3.500" stroke-dasharray="26 14 9 20 34 11" /><path d="M14 22A33 33 0 0 1 30 10" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="4" stroke-linecap="round"/></svg><span>睏</span></div>
+      <div id="lamps" aria-label="完成次數"><em>抓穩三次</em><i></i><i></i><i></i></div>
+    </div>
+    <button id="btnPause" hidden aria-label="暫停">停</button>
+    <div id="ring" hidden></div>
+    <div id="charge" hidden></div>
+    <div id="guide" hidden aria-hidden="true"><svg><path/><path/><path/></svg></div>
+    <div id="wet" hidden aria-hidden="true"></div>
+    <div id="marks"></div>
+    <div id="card" hidden></div>
+    <div id="near" hidden></div>
+    <div id="prompt" hidden><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M19 43c-5-5-9-11-11-15-1-3 2-5 4-3l6 6V10a3.400 3.400 0 0 1 6.800 0v13l12 2.500c3 .7 4.700 3 4.400 6L39 43z"/></svg><span></span></div>
+    <div id="sub" hidden></div>
+    <div id="shout" hidden></div>
+    <div id="pa" hidden></div>
+    <div id="noren" hidden aria-hidden="true"><i></i><i></i><i></i><i></i><aside></aside></div>
+    <section id="news" class="sheet" hidden></section>
+    <section id="album" class="sheet" hidden></section>
+    <section id="pause" class="sheet" hidden>
+      <div class="board"><h2>休息一下</h2>
+        <button data-act="resume">繼續</button><button data-act="retry">這關重來</button><button data-act="album">看錯簿</button><button data-act="sound" id="sndBtn">聲音：開</button><button data-act="home">回家睡覺</button></div>
+    </section>
+    <div id="menu" hidden><button data-act="album">看錯簿 <b id="albN"></b></button><button data-act="cont" id="contBtn" hidden></button><button data-act="endless" id="endBtn" hidden></button><button data-act="hard" id="hardBtn" hidden></button><button data-act="sound" id="sndBtn2">聲音：開</button></div>
+    <div id="load"><p>阿公起床中</p><div class="pipe"><b id="bar"></b></div><small id="loadN"></small></div>
+  </div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
